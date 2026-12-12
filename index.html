@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17243a">
+<title>موسوعة خُلُود التعليمية</title>
+<style>
+:root{--navy:#17243a;--navy2:#223653;--gold:#c69a45;--cream:#fbf7ee;--ink:#253247;--muted:#697586;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{background:linear-gradient(135deg,var(--navy),#304766);color:white;padding:28px 18px 34px;text-align:center;border-bottom:5px solid var(--gold)}
+.brand{font-size:clamp(25px,6vw,40px);font-weight:800;margin:0}.subtitle{color:#f3dfb8;margin:4px 0 0}
+.wrap{max-width:1050px;margin:auto;padding:20px}
+.welcome{background:white;border:1px solid #eadfc9;border-radius:18px;padding:20px;margin-top:-18px;box-shadow:0 8px 24px #17243a12}
+h2{color:var(--navy);margin:0 0 12px;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin:18px 0}
+.card{background:white;border:1px solid #eadfc9;border-radius:16px;padding:17px;text-align:right;cursor:pointer;transition:.2s;min-height:130px}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px #17243a14;border-color:var(--gold)}
+.icon{font-size:27px}.card h3{margin:4px 0;color:var(--navy);font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}
+.panel{display:none;background:white;border:1px solid #eadfc9;border-radius:16px;padding:20px;margin:18px 0}
+.panel.active{display:block}.back,button{background:var(--navy);color:white;border:0;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer}
+.back{background:#e9edf2;color:var(--navy);margin-bottom:12px}
+.item{padding:12px;border-bottom:1px solid #eee}.item:last-child{border:0}
+input,select{font:inherit;padding:10px;border:1px solid #ccd3dc;border-radius:9px;max-width:100%}
+.answer{display:block;width:100%;text-align:right;background:#f2f5f8;color:var(--ink);margin:8px 0}
+.answer:hover{background:#e6edf5}.feedback{font-weight:bold;margin-top:10px}
+footer{text-align:center;color:var(--muted);padding:24px 12px;font-size:13px}
+.small{color:var(--muted);font-size:13px}
+@media(max-width:480px){.wrap{padding:14px}.welcome{padding:16px}.card{min-height:115px}}
+</style>
+</head>
+<body>
+<header>
+  <p class="brand">موسوعة خُلُود التعليمية</p>
+  <p class="subtitle">تاريخ وجغرافيا بطريقة تفاعلية ممتعة</p>
+</header>
+<main class="wrap">
+  <section class="welcome">
+    <h2>أهلاً بكِ في عالم المعرفة 🌿</h2>
+    <p>رحلتكِ التعليمية تبدأ من هنا؛ اكتشفي الحضارات، واستكشفي العالم، واختبري معلوماتكِ من خلال أنشطة ممتعة.</p>
+    <p class="small">نسخة تجريبية أولى — سنضيف إليها دروس المنهاج والخرائط والأنشطة تباعاً.</p>
+  </section>
+
+  <section id="home">
+    <h2 style="margin-top:24px">أقسام الموسوعة</h2>
+    <div class="grid">
+      <button class="card" onclick="show('history')"><div class="icon">🏛️</div><h3>قسم التاريخ</h3><p>دروس التاريخ والحضارات والشخصيات التاريخية.</p></button>
+      <button class="card" onclick="show('geo')"><div class="icon">🌍</div><h3>قسم الجغرافيا</h3><p>القارات والبلدان والمناخ والموارد والأنشطة الاقتصادية.</p></button>
+      <button class="card" onclick="show('maps')"><div class="icon">🗺️</div><h3>الخرائط التفاعلية</h3><p>مساحة لاستكشاف المواقع والطرق والحدود التاريخية.</p></button>
+      <button class="card" onclick="show('timeline')"><div class="icon">⏳</div><h3>الخطوط الزمنية</h3><p>رتّبي الأحداث وافهمي تسلسلها التاريخي.</p></button>
+      <button class="card" onclick="show('worksheets')"><div class="icon">📄</div><h3>أوراق العمل</h3><p>أنشطة وملفات تعليمية قابلة للطباعة.</p></button>
+      <button class="card" onclick="show('games')"><div class="icon">🎮</div><h3>الألعاب والمسابقات</h3><p>تحديات وأسئلة تفاعلية لترسيخ المعلومات.</p></button>
+      <button class="card" onclick="show('videos')"><div class="icon">🎬</div><h3>الفيديوهات التعليمية</h3><p>شاهدي الشروحات والقصص التعليمية.</p></button>
+      <button class="card" onclick="show('results')"><div class="icon">🏆</div><h3>الاختبارات والنتائج</h3><p>اختبري معلوماتكِ وتعرّفي إلى نتيجتكِ.</p></button>
+    </div>
+  </section>
+
+  <section id="history" class="panel"><button class="back" onclick="home()">↩ العودة للأقسام</button><h2>🏛️ قسم التاريخ</h2><div class="item">الحضارات القديمة</div><div class="item">التاريخ الإسلامي</div><div class="item">الدول والحضارات</div><p class="small">سنضيف عناوين دروسكِ وشرحها وصورها هنا.</p></section>
+  <section id="geo" class="panel"><button class="back" onclick="home()">↩ العودة للأقسام</button><h2>🌍 قسم الجغرافيا</h2><div class="item">القارات والمحيطات</div><div class="item">الموارد الطبيعية والبشرية</div><div class="item">الأنشطة الاقتصادية</div><p class="small">سنرتب دروس الجغرافيا بحسب الصف والوحدة.</p></section>
+  <section id="maps" class="panel"><button class="back" onclick="home()">↩ العودة للأقسام</button><h2>🗺️ الخرائط التفاعلية</h2><p>ستضم خرائط صماء وملونة، ومواقع المدن والأقاليم ومسارات الأحداث التاريخية.</p><p class="small">سيتم إدراج الخرائط الفعلية في المرحلة التالية.</p></section>
+  <section id="timeline" class="panel"><button class="back" onclick="home()">↩ العودة للأقسام</button><h2>⏳ الخطوط الزمنية</h2><div class="item">خط زمني للدول الإسلامية</div><div class="item">خط زمني للحضارات القديمة</div><p class="small">سنضيف الأحداث والتواريخ وفق الدروس التي تختارينها.</p></section>
+  <section id="worksheets" class="panel"><button class="back" onclick="home()">↩ العودة للأقسام</button><h2>📄 أوراق العمل</h2><p>مكان مخصص لملفات PDF وأوراق العمل والأنشطة القابلة للطباعة.</p><p class="small">ستضاف الملفات بعد رفعها إلى المشروع.</p></section>
+  <section id="games" class="panel"><button class="back" onclick="home()">↩ العودة للأقسام</button><h2>🎮 مسابقة معلومات عامة</h2><p id="question">ما عاصمة الدولة العباسية؟</p><div id="answers"></div><p id="feedback" class="feedback" aria-live="polite"></p><button onclick="nextQuestion()">السؤال التالي</button></section>
+  <section id="videos" class="panel"><button class="back" onclick="home()">↩ العودة للأقسام</button><h2>🎬 الفيديوهات التعليمية</h2><p>ستجدين هنا فيديوهات شرح الدروس والقصص التاريخية التي تنتجينها.</p><p class="small">سنضيف روابط الفيديوهات لاحقاً.</p></section>
+  <section id="results" class="panel"><button class="back" onclick="home()">↩ العودة للأقسام</button><h2>🏆 الاختبارات والنتائج</h2><p>في هذه النسخة يمكنكِ تجربة المسابقة ورؤية التصحيح الفوري.</p><p class="small">حفظ نتائج الطلاب بأسمائهم ومتابعتها مركزياً يحتاج إلى قاعدة بيانات وخدمة إضافية، وسنخطط لها لاحقاً مع مراعاة الخصوصية.</p></section>
+</main>
+<footer>إعداد المُدَرِّسة: خُلود أمير داغر · موسوعة خُلُود التعليمية</footer>
+<script>
+function show(id){document.getElementById('home').style.display='none';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function home(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block';window.scrollTo(0,0)}
+const qs=[{q:'ما عاصمة الدولة العباسية؟',a:['دمشق','بغداد','القاهرة'],c:1},{q:'ما أكبر قارات العالم مساحة؟',a:['أفريقيا','أوروبا','آسيا'],c:2},{q:'ما اسم بيت العلم الشهير في بغداد؟',a:['بيت الحكمة','دار الندوة','بيت المال'],c:0}];let qi=0;
+function renderQ(){let q=qs[qi];document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent='';document.getElementById('answers').innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>{document.getElementById('feedback').textContent=i===q.c?'أحسنتِ! إجابة صحيحة 🌟':'حاولي مرة أخرى؛ فكّري جيداً.'};document.getElementById('answers').appendChild(b)})}
+function nextQuestion(){qi=(qi+1)%qs.length;renderQ()}renderQ();
+</script>
+</body></html>
